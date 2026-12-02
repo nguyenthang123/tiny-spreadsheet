@@ -19,7 +19,7 @@ S=g=>(a,o=[])=>{for(let f of a)for(let v of f.q?C(f.q):[N(f())]){if(X(v))return 
 L=(v,l,t,k=-1)=>(l.some((x,j,o)=>x!==null&&!X(x)&&R(x)==R(v)&&(o=H(x,v),t?t*o>0||(k=j,0):!o&&(k=j,1))),k),
 J=(l,a,t,n)=>X(t=T(a[0]()))?t:X(n=a[1]?W(N(a[1]())):1)?n:n<0?VA:l?t.slice(0,n):n?t.slice(-n):'',
 P=k=>(a,n)=>X(n=N(a[0]()))?n:(n=F(n))<61||n>2958465?NU:(n=new Date((n-25569)*864e5),[n.getUTCFullYear(),n.getUTCMonth()+1,n.getUTCDate()][k]),
-Fs={
+Fs={__proto__:null,
 SUM:S(o=>Q(o.reduce((s,x)=>s+x,0))),
 AVERAGE:S(o=>o.length?Q(o.reduce((s,x)=>s+x,0)/o.length):DI),
 MIN:S(o=>o.length?o.reduce((m,x)=>x<m?x:m):0),
@@ -55,7 +55,7 @@ if(w[8]){a=w[8].toUpperCase()
 if(op()!='(')return K(a=='TRUE'||(a=='FALSE'?!1:NA))
 i++;b=[]
 if(op()!=')')do b.push(Ex(0));while(tk[i++][9]==',');else i++
-g=Object.hasOwn(Fs,a)&&Fs[a];c=A.match(a+'(\\d)(\\d)')
+g=Fs[a];c=A.match(a+'(\\d)(\\d)')
 return g?()=>(n=b.length,c&&(n<c[1]||n>c[2]))?VA:g(b):K(NA)}
 a=Ex(0);i++;return a}
 for(let id of f.readdirSync(I)){G={};Z=[]
@@ -66,5 +66,5 @@ else x.v=s[0]=="'"?s.slice(1):s=='TRUE'||(s=='FALSE'?!1:/^-?\d+(\.\d+)?$/.test(s
 G[x.w*32+x.c]=x}
 for(let x of Z)x.o=Z.filter(g=>x.d.some(q=>g.c>=q[0]&&g.c<=q[2]&&g.w>=q[1]&&g.w<=q[3]))
 for(let x of Z){let s=new Set(x.o);for(let g of s)g==x?x.z=1:g.o.map(h=>s.add(h))}
-f.mkdirSync(O+'/'+id,{recursive:!0})
-f.writeFileSync(O+`/${id}/values.txt`,Z.map(x=>(x.v=V(x.c,x.w),x.r+'\t'+(X(x.v)?x.v.e:Y(x.v)=='b'?(x.v+'').toUpperCase():Y(x.v)=='s'?JSON.stringify(x.v):x.v)+'\n')).join(''))}
+f.mkdirSync(d=O+'/'+id,{recursive:!0})
+f.writeFileSync(d+'/values.txt',Z.map((x,v)=>x.r+'\t'+(X(v=V(x.c,x.w))?v.e:Y(v)=='s'?JSON.stringify(v):Y(v)=='b'?T(v):v)+'\n').join(''))}
